@@ -35,15 +35,15 @@ document.getElementById('interests').innerHTML=topics.map((x,i)=>'<label class="
 const params = new URLSearchParams(location.search);
 const editedPreview = params.get('condition') === 'edited' || params.get('version') === 'edited';
 const photoPairs = [
-  {original:'post1-original.webp.avif', edited:'https://raw.githubusercontent.com/elenashirba/dayframe-study/main/post1-edited.webp.jpg?v=2'},
-  {original:'post2-original.webp.avif', edited:'https://raw.githubusercontent.com/elenashirba/dayframe-study/main/post2-edited.webp.jpg?v=2'}
+  {original:'post1-original.webp.avif', edited:'https://elenashirba.github.io/dayframe-study/post1-edited.webp.jpg?edited=3'},
+  {original:'post2-original.webp.avif', edited:'https://elenashirba.github.io/dayframe-study/post2-edited.webp.jpg?edited=3'}
 ];
 const posts=[['mila.days','A little pause in the middle of a busy week.','☕','2,481','Love this quiet moment.'],['leo.outdoors','Found a new path and followed it.','🌿','1,932','Adding this to my weekend list!'],['sophies.table','Trying something new for dinner tonight.','🍓','3,104','That looks delicious.'],['noah.frames','Golden light on the way home.','🌇','1,276','The colours are beautiful.'],['amelia.reads','A few pages before the day begins.','📚','2,008','What are you reading?'],['kai.moves','Making time to move, whatever that looks like.','🚲','1,764','Such a good reminder.'],['ella.creates','A small project coming together.','🎨','2,653','Love seeing the process.'],['sam.weekends','A slow Sunday with good company.','🌼','1,489','Looks like a perfect day.'],['ruby.notes','Collecting little things that inspire me.','🪴','2,217','This is so calming.'],['alex.explores','A new place to wander around.','🏞️','3,321','Adding it to my travel ideas.']];
 document.getElementById('conditionLabel').textContent = editedPreview ? 'Edited-photo preview' : 'Original-photo preview';
 document.getElementById('feed').innerHTML=posts.map((p,i)=>{
  const pair=photoPairs[i];
  const photo=pair ? (editedPreview ? pair.edited : pair.original) : null;
- const image=photo ? '<img src="'+photo+'" alt="Dayframe post '+(i+1)+' photograph" onerror="this.onerror=null;this.src=\'https://github.com/elenashirba/dayframe-study/raw/refs/heads/main/post'+(i+1)+'-edited.webp.jpg\'">' : p[2];
+ const image=photo ? '<img src="'+photo+'" alt="Dayframe post '+(i+1)+' photograph" onerror="this.onerror=null;this.alt=\'Photo could not be loaded\';this.parentElement.textContent=\'Photo could not be loaded\'">' : p[2];
  return '<article class="post"><div class="posthead"><span>'+p[0]+'</span><span>•••</span></div><div class="art">'+image+'</div><div class="postbody"><div class="likes">♥ '+p[3]+' likes</div><p><strong>'+p[0]+'</strong> '+p[1]+'</p><p class="comment">View all 24 comments</p><p class="comment">♡ '+p[4]+'</p></div></article>';
 }).join('');
 function qBlock(id,items,opts){document.getElementById(id).innerHTML=items.map((s,i)=>'<div class="question"><strong>'+(i+1)+'. '+s+'</strong><div class="scale">'+opts.map((o,j)=>'<label><input type="radio" name="'+id+i+'" value="'+(j+1)+'"> '+o+'</label>').join('')+'</div></div>').join('')}
