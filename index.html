@@ -31,7 +31,7 @@ button{border:0;border-radius:7px;padding:13px 18px;min-height:46px;background:v
 </main>
 <script>
 const topics=['Everyday life','Cooking and food','Travel and exploring','Reading and books','Fitness and sport','Fashion and beauty','Music, art and culture','Friends and relationships','Technology and gaming','Nature and animals'];
-document.getElementById('interests').innerHTML=topics.map((x,i)=>'<label class="choice"><input type="checkbox" value="'+x+'" ''> '+x+'</label>').join('');
+document.getElementById('interests').innerHTML=topics.map((x,i)=>'<label class="choice"><input type="checkbox" value="'+x+'"> '+x+'</label>').join('');
 const editedPreview = new URLSearchParams(location.search).get('condition') === 'edited';
 const photoPairs = [
   {original:'post1-original.webp.avif', edited:'https://raw.githubusercontent.com/elenashirba/dayframe-study/main/post1-edited.webp.jpg'},
@@ -44,7 +44,7 @@ document.getElementById('feed').innerHTML=posts.map((p,i)=>{
  const image=photo ? '<img src="'+photo+'" alt="Dayframe post '+(i+1)+' photograph" onerror="this.onerror=null;this.src=\'https://github.com/elenashirba/dayframe-study/raw/refs/heads/main/post'+(i+1)+'-edited.webp.jpg\'">' : p[2];
  return '<article class="post"><div class="posthead"><span>'+p[0]+'</span><span>•••</span></div><div class="art">'+image+'</div><div class="postbody"><div class="likes">♥ '+p[3]+' likes</div><p><strong>'+p[0]+'</strong> '+p[1]+'</p><p class="comment">View all 24 comments</p><p class="comment">♡ '+p[4]+'</p></div></article>';
 }).join('');
-function qBlock(id,items,opts){document.getElementById(id).innerHTML=items.map((s,i)=>'<div class="question"><strong>'+(i+1)+'. '+s+'</strong><div class="scale">'+opts.map((o,j)=>'<label><input type="radio" name="'+id+i+'" value="'+(j+1)+'" ''> '+o+'</label>').join('')+'</div></div>').join('')}
+function qBlock(id,items,opts){document.getElementById(id).innerHTML=items.map((s,i)=>'<div class="question"><strong>'+(i+1)+'. '+s+'</strong><div class="scale">'+opts.map((o,j)=>'<label><input type="radio" name="'+id+i+'" value="'+(j+1)+'"> '+o+'</label>').join('')+'</div></div>').join('')}
 qBlock('manip',['How strongly do you think the photos in this feed were edited or filtered?','How attractive do the people in this feed look to you?','How realistic did the photographs appear?','How typical do the people and lifestyles in this feed seem?'],['1','2','3','4','5']);
 qBlock('esteem',['I feel satisfied with the way my body looks right now.','I feel confident about my abilities.','I feel good about myself at this moment.'],['1','2','3','4','5']);
 qBlock('anxiety',['I feel calm.','I feel tense.','I feel worried.','I feel relaxed.'],['Not at all','Somewhat','Moderately','Very much']);
